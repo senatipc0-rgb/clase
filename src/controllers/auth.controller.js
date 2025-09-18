@@ -1,0 +1,20 @@
+// src/controllers/auth.controller.js
+const authService = require('../services/auth.service');
+
+exports.register = async (req, res) => {
+  try {
+    const user = await authService.register(req.body);
+    res.status(201).json({ id: user.id, name: user.name, email: user.email });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
+
+exports.login = async (req, res) => {
+  try {
+    const token = await authService.login(req.body);
+    res.json({ token });
+  } catch (err) {
+    res.status(401).json({ error: err.message });
+  }
+};
